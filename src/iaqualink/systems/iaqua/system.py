@@ -333,6 +333,7 @@ class IaquaSystem(AqualinkSystem):
             else:
                 device_type = attrs.get("type", "0")
                 label = attrs.get("label", "")
+                device_class: type[IaquaDevice]
                 if device_type == "2":
                     device_class = light_subtype_to_class[attrs["subtype"]]
                 elif device_type == "1":
@@ -792,6 +793,7 @@ class IaquaSystem(AqualinkSystem):
             if (raw := data.get(data_key)) is None:
                 continue
             # boostDipSwitch uses "on"/"off" — normalize to IaquaBinaryState
+            state: str
             if device_class is IaquaBinarySensor:
                 state = (
                     IaquaBinaryState.ON if raw == "on" else IaquaBinaryState.OFF

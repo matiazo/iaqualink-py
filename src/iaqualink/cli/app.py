@@ -4,6 +4,7 @@ import asyncio
 import json
 import logging
 import os
+from abc import ABCMeta
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated, Any, NoReturn
@@ -258,7 +259,11 @@ def _sorted_devices(
 # IMPORTANT: Every concrete AqualinkDevice subclass in device.py must have a
 # matching entry here so devices never silently fall through to "Other".
 # When adding a new base device type, add its entry to this list.
-_DEVICE_GROUPS: list[tuple[type[AqualinkDevice], str, str]] = [
+# The base device types below are abstract, so mypy's type-abstract check
+# rejects `type[AqualinkDevice]` alone for them. `ABCMeta` is added to the
+# union so they type-check while unrelated classes are still rejected; they
+# are only ever used with isinstance(), never instantiated.
+_DEVICE_GROUPS: list[tuple[type[AqualinkDevice] | ABCMeta, str, str]] = [
     (AqualinkClimate, "🌡️", "Climate"),
     (AqualinkLight, "💡", "Lights"),
     (AqualinkSwitch, "⚡", "Switches"),
@@ -321,11 +326,11 @@ def _format_device_line(device_name: str, device: AqualinkDevice) -> Text:
         if device.is_on:
             cur = device.current_temperature
             tgt = device.target_temperature
-            unit = f"°{device.temperature_unit}"
+            temp_unit = f"°{device.temperature_unit}"
             if cur is not None and tgt is not None:
-                state_str = f"{cur}{unit} → {tgt}{unit} (on)"
+                state_str = f"{cur}{temp_unit} → {tgt}{temp_unit} (on)"
             elif cur is not None:
-                state_str = f"{cur}{unit} (on)"
+                state_str = f"{cur}{temp_unit} (on)"
             else:
                 state_str = "on"
         else:

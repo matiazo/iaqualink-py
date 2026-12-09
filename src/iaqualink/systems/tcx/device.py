@@ -327,8 +327,8 @@ class TcxAuxSwitch(TcxDevice, AqualinkSwitch):
         ty = self.data.get("ty")
         if ty is not None:
             try:
-                return AuxType(ty).name.replace("_", " ").title()
-            except ValueError:
+                return AuxType(int(ty)).name.replace("_", " ").title()
+            except (TypeError, ValueError):
                 pass
         return super().model
 
