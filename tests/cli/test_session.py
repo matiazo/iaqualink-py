@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import stat
 from pathlib import Path
 
@@ -129,7 +130,9 @@ def test_list_systems_writes_owner_only_cookie_jar(tmp_path: Path) -> None:
     )
 
     assert result.exit_code == 0
-    assert stat.S_IMODE(cookie_jar.stat().st_mode) == 0o600
+    assert cookie_jar.exists()
+    if os.name == "posix":
+        assert stat.S_IMODE(cookie_jar.stat().st_mode) == 0o600
 
 
 def test_list_devices_reports_ambiguous_system_name(tmp_path: Path) -> None:
