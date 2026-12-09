@@ -4,7 +4,7 @@ Contributions are welcome! This guide covers development workflow, code style, t
 
 ## Prerequisites
 
-- Python 3.14 or higher
+- Python 3.13 or higher
 - [uv](https://github.com/astral-sh/uv)
 - Git
 

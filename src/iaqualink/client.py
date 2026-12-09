@@ -149,7 +149,9 @@ class _CapturingWsSession:
         await self._ws.send_text(data)
         await self._report("send", data)
 
-    async def receive_text(self, timeout: float | None = None) -> str:
+    # Mirrors AsyncWebSocketSession.receive_text(timeout=...), which callers
+    # use through this proxy, so the parameter is kept.
+    async def receive_text(self, timeout: float | None = None) -> str:  # noqa: ASYNC109
         data = await self._ws.receive_text(timeout=timeout)
         await self._report("receive", data)
         return data

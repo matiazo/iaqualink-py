@@ -197,7 +197,7 @@ device.turn_on()
 
 ## Type System
 
-The library uses modern Python type hints (3.14+):
+The library uses modern Python type hints (3.13+):
 
 ```python
 from typing import Self, Any

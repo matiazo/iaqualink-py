@@ -16,7 +16,7 @@ repo. `scripts/precommit.sh` scans for known patterns; it is not exhaustive.
 
 ## Project
 
-Async Python (3.14+, httpx HTTP/2) library for Jandy iAqualink pool systems:
+Async Python (3.13+, httpx HTTP/2) library for Jandy iAqualink pool systems:
 - **iAqua** — iaqualink.net API
 - **eXO** — zodiac-io.com API (AWS IoT shadow)
 - **i2d** — iQPump variable-speed pumps, r-api.iaqualink.net control API
