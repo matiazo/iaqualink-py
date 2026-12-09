@@ -3,10 +3,13 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.const import AQUALINK_API_SIGNING_KEY
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.tcx.device import TcxDevice
-from iaqualink.systems.tcx.ws import (
+from ...const import AQUALINK_API_SIGNING_KEY
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.crypto import sign
+from ...utils.redact import mask_serial, redact_value
+from ...utils.websockets import deep_merge
+from .device import TcxDevice
+from .ws import (
     NAMESPACE_FEATURE_CIRCUIT,
     NAMESPACE_FILTRATION,
     NAMESPACE_PIB,
@@ -16,15 +19,12 @@ from iaqualink.systems.tcx.ws import (
     NAMESPACE_ZIGBEE,
     TcxStateSubscription,
 )
-from iaqualink.utils.crypto import sign
-from iaqualink.utils.redact import mask_serial, redact_value
-from iaqualink.utils.websockets import deep_merge
 
 if TYPE_CHECKING:
     import httpx
 
-    from iaqualink.client import AqualinkClient
-    from iaqualink.typing import Payload
+    from ...client import AqualinkClient
+    from ...typing import Payload
 
 TCX_SHADOW_URL = "https://prod.zodiac-io.com/devices/v2"
 

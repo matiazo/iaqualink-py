@@ -4,7 +4,7 @@ import logging
 from enum import IntEnum, unique
 from typing import TYPE_CHECKING, Any, cast
 
-from iaqualink.device import (
+from ...device import (
     AqualinkClimate,
     AqualinkDevice,
     AqualinkSensor,
@@ -14,8 +14,8 @@ from iaqualink.device import (
 if TYPE_CHECKING:
     from collections.abc import Callable, Coroutine
 
-    from iaqualink.systems.exo.system import ExoSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import ExoSystem
 
 EXO_TEMP_CELSIUS_LOW = 1
 EXO_TEMP_CELSIUS_HIGH = 40

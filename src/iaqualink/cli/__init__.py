@@ -13,7 +13,7 @@ _MISSING_CLI_DEPS_MESSAGE = (
 
 def _load_cli_module() -> Any:
     try:
-        return importlib.import_module("iaqualink.cli.app")
+        return importlib.import_module(".app", package=__package__)
     except ModuleNotFoundError as exc:
         if exc.name in {"typer", "yaml"}:
             print(_MISSING_CLI_DEPS_MESSAGE, file=sys.stderr)  # noqa: T201

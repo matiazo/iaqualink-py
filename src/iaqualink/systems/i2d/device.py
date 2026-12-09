@@ -4,7 +4,7 @@ import logging
 from enum import StrEnum, unique
 from typing import TYPE_CHECKING, Any, cast
 
-from iaqualink.device import (
+from ...device import (
     AqualinkBinarySensor,
     AqualinkFan,
     AqualinkNumber,
@@ -13,8 +13,8 @@ from iaqualink.device import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.systems.i2d.system import I2dSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import I2dSystem
 
 LOGGER = logging.getLogger("iaqualink.systems.i2d")
 

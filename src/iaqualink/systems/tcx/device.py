@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any, cast
 
-from iaqualink.device import (
+from ...device import (
     AqualinkClimate,
     AqualinkDevice,
     AqualinkFan,
@@ -12,7 +12,7 @@ from iaqualink.device import (
     AqualinkSensor,
     AqualinkSwitch,
 )
-from iaqualink.systems.tcx.enums import (
+from .enums import (
     AuxType,
     ColorStatus,
     LightType,
@@ -21,8 +21,8 @@ from iaqualink.systems.tcx.enums import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.systems.tcx.system import TcxSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import TcxSystem
 
 LOGGER = logging.getLogger("iaqualink.systems.tcx")
 

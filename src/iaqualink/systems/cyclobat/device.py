@@ -11,23 +11,23 @@ __all__ = [
 
 from typing import TYPE_CHECKING, Any, NamedTuple
 
-from iaqualink.device import (
+from ...device import (
     AqualinkBinarySensor,
     AqualinkDevice,
     AqualinkSensor,
     AqualinkVacuum,
 )
-from iaqualink.enums import AqualinkRobotActivity
-from iaqualink.exception import AqualinkInvalidParameterException
-from iaqualink.systems.cyclobat.const import (
+from ...enums import AqualinkRobotActivity
+from ...exception import AqualinkInvalidParameterException
+from .const import (
     CYCLE_LABELS,
     CYCLOBAT_STATE_CLEANING,
     CYCLOBAT_STATE_RETURNING,
 )
 
 if TYPE_CHECKING:
-    from iaqualink.systems.cyclobat.system import CyclobatSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import CyclobatSystem
 
 _BINARY_NAMES = frozenset({"running", "returning"})
 

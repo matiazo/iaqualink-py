@@ -21,7 +21,7 @@ from httpx_ws import (
     aconnect_ws,
 )
 
-from iaqualink.const import (
+from .const import (
     AQUALINK_API_KEY,
     AQUALINK_API_SIGNING_KEY,
     AQUALINK_DEVICES_URL,
@@ -31,15 +31,15 @@ from iaqualink.const import (
     KEEPALIVE_EXPIRY,
     WS_ACK_TIMEOUT,
 )
-from iaqualink.exception import (
+from .exception import (
     AqualinkServiceException,
     AqualinkServiceThrottledException,
     AqualinkServiceUnauthorizedException,
 )
-from iaqualink.system import AqualinkSystem
-from iaqualink.utils.crypto import sign
-from iaqualink.utils.reauth import send_with_reauth_retry
-from iaqualink.utils.redact import (
+from .system import AqualinkSystem
+from .utils.crypto import sign
+from .utils.reauth import send_with_reauth_retry
+from .utils.redact import (
     REDACT_KEYS,
     mask_email,
     mask_serial,
@@ -54,17 +54,17 @@ if TYPE_CHECKING:
 
     from httpx_ws import AsyncWebSocketSession
 
-    from iaqualink.utils.websockets import WsStateSubscription
+    from .utils.websockets import WsStateSubscription
 
 for module_name in (
-    "iaqualink.systems.cyclobat.system",
-    "iaqualink.systems.exo.system",
-    "iaqualink.systems.hpm.system",
-    "iaqualink.systems.i2d.system",
-    "iaqualink.systems.iaqua.system",
-    "iaqualink.systems.tcx.system",
+    ".systems.cyclobat.system",
+    ".systems.exo.system",
+    ".systems.hpm.system",
+    ".systems.i2d.system",
+    ".systems.iaqua.system",
+    ".systems.tcx.system",
 ):
-    importlib.import_module(module_name)
+    importlib.import_module(module_name, package=__package__)
 
 AQUALINK_HTTP_HEADERS = {
     "user-agent": "okhttp/3.14.7",

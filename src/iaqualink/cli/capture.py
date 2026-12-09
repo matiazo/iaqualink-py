@@ -10,8 +10,8 @@ from typing import IO, Any
 
 import httpx
 
-from iaqualink.const import AQUALINK_LOGIN_URL, AQUALINK_REFRESH_URL
-from iaqualink.utils.redact import (
+from ..const import AQUALINK_LOGIN_URL, AQUALINK_REFRESH_URL
+from ..utils.redact import (
     REDACT_KEYS_CI,
     mask_serial,
     redact_dict,

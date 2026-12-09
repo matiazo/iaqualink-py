@@ -1,3 +1,3 @@
-from iaqualink.systems.hpm import device, system
+from . import device, system
 
 __all__ = ["device", "system"]

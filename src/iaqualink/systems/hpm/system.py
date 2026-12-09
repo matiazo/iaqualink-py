@@ -3,9 +3,9 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.hpm.device import HpmDevice
-from iaqualink.utils.redact import mask_serial, redact_value
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.redact import mask_serial, redact_value
+from .device import HpmDevice
 
 _HPM_STATUS_MAP: dict[str, SystemStatus] = {
     "connected": SystemStatus.CONNECTED,

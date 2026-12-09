@@ -3,9 +3,9 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.exo.device import ExoDevice
-from iaqualink.utils.redact import mask_serial, redact_value
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.redact import mask_serial, redact_value
+from .device import ExoDevice
 
 _EXO_STATUS_MAP: dict[str, SystemStatus] = {
     "connected": SystemStatus.CONNECTED,
@@ -20,8 +20,8 @@ _EXO_STATUS_MAP: dict[str, SystemStatus] = {
 if TYPE_CHECKING:
     import httpx
 
-    from iaqualink.client import AqualinkClient
-    from iaqualink.typing import Payload
+    from ...client import AqualinkClient
+    from ...typing import Payload
 
 EXO_DEVICES_URL = "https://prod.zodiac-io.com/devices/v1"
 

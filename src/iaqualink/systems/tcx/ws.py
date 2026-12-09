@@ -37,7 +37,7 @@ __all__ = [
 from abc import abstractmethod
 from typing import Any
 
-from iaqualink.utils.websockets import (
+from ...utils.websockets import (
     SERVICE_AUTHORIZATION,
     SERVICE_STATE_CONTROLLER,
     WsStateSubscription,

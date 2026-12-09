@@ -4,7 +4,7 @@ import logging
 from enum import IntEnum, unique
 from typing import TYPE_CHECKING, cast
 
-from iaqualink.device import (
+from ...device import (
     AqualinkBinarySensor,
     AqualinkClimate,
     AqualinkDevice,
@@ -14,8 +14,8 @@ from iaqualink.device import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.systems.hpm.system import HpmSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import HpmSystem
 
 LOGGER = logging.getLogger("iaqualink.systems.hpm")
 

@@ -5,10 +5,11 @@ from typing import Any, NamedTuple
 
 import httpx
 
-from iaqualink.const import AQUALINK_API_KEY
-from iaqualink.exception import AqualinkServiceException, _AqualinkOfflineSignal
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.i2d.device import (
+from ...const import AQUALINK_API_KEY
+from ...exception import AqualinkServiceException, _AqualinkOfflineSignal
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.redact import mask_serial, redact_value
+from .device import (
     _RPM_HARDWARE_MAX,
     _RPM_HARDWARE_MIN_DEFAULT,
     _RPM_HARDWARE_MIN_SVRS,
@@ -18,7 +19,6 @@ from iaqualink.systems.i2d.device import (
     I2dSensor,
     I2dSwitch,
 )
-from iaqualink.utils.redact import mask_serial, redact_value
 
 I2D_CONTROL_URL = "https://r-api.iaqualink.net/v2/devices"
 

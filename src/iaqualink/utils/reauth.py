@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
 
-from iaqualink.exception import AqualinkServiceUnauthorizedException
+from ..exception import AqualinkServiceUnauthorizedException
 
 
 async def send_with_reauth_retry[T](

@@ -1,3 +1,3 @@
-from iaqualink.systems.exo import device, system
+from . import device, system
 
 __all__ = ["device", "system"]

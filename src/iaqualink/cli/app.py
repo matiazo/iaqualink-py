@@ -14,9 +14,8 @@ from rich.console import Console
 from rich.text import Text
 from rich.tree import Tree
 
-from iaqualink.cli.capture import CaptureSession
-from iaqualink.client import AqualinkAuthState, AqualinkClient
-from iaqualink.device import (
+from ..client import AqualinkAuthState, AqualinkClient
+from ..device import (
     AqualinkBinarySensor,
     AqualinkButton,
     AqualinkClimate,
@@ -29,15 +28,16 @@ from iaqualink.device import (
     AqualinkSwitch,
     AqualinkVacuum,
 )
-from iaqualink.exception import (
+from ..exception import (
     AqualinkException,
     AqualinkInvalidParameterException,
     AqualinkOperationNotSupportedException,
     AqualinkServiceThrottledException,
     AqualinkServiceUnauthorizedException,
 )
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.version import __version__
+from ..system import AqualinkSystem, SystemStatus
+from ..version import __version__
+from .capture import CaptureSession
 
 _console = Console()
 _error_console = Console(stderr=True, soft_wrap=True)

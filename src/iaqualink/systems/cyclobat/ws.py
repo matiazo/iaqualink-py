@@ -12,7 +12,7 @@ __all__ = [
 
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.utils.robots import (
+from ...utils.robots import (
     ACTION_SET_CLEANING_MODE,
     build_set_state_frame,
     client_token,
@@ -20,7 +20,7 @@ from iaqualink.utils.robots import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.client import AqualinkClient
+    from ...client import AqualinkClient
 
 CYCLOBAT_NAMESPACE = "cyclobat"
 

@@ -19,14 +19,14 @@ from abc import ABC, abstractmethod
 from enum import Enum
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.enums import AqualinkRobotActivity
-from iaqualink.exception import (
+from .enums import AqualinkRobotActivity
+from .exception import (
     AqualinkInvalidParameterException,
     AqualinkOperationNotSupportedException,
 )
 
 if TYPE_CHECKING:
-    from iaqualink.typing import DeviceData
+    from .typing import DeviceData
 
 LOGGER = logging.getLogger("iaqualink.device")
 

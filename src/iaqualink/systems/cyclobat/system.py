@@ -8,9 +8,11 @@ import logging
 import time
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.exception import _AqualinkOfflineSignal
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.cyclobat.const import (
+from ...exception import _AqualinkOfflineSignal
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.redact import mask_serial
+from ...utils.robots import RobotStateSubscription, deep_merge
+from .const import (
     CYCLE_DURATION_KEY,
     CYCLOBAT_CTRL_RETURN,
     CYCLOBAT_CTRL_START,
@@ -18,16 +20,14 @@ from iaqualink.systems.cyclobat.const import (
     CYCLOBAT_STATE_CLEANING,
     CYCLOBAT_STATE_RETURNING,
 )
-from iaqualink.systems.cyclobat.device import CyclobatDevice
-from iaqualink.systems.cyclobat.ws import send_set_ctrl, send_set_mode
-from iaqualink.utils.redact import mask_serial
-from iaqualink.utils.robots import RobotStateSubscription, deep_merge
+from .device import CyclobatDevice
+from .ws import send_set_ctrl, send_set_mode
 
 if TYPE_CHECKING:
     import httpx
 
-    from iaqualink.client import AqualinkClient
-    from iaqualink.typing import Payload
+    from ...client import AqualinkClient
+    from ...typing import Payload
 
 CYCLOBAT_DEVICES_URL = "https://prod.zodiac-io.com/devices/v1"
 

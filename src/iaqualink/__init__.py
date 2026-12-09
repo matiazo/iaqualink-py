@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from iaqualink.client import AqualinkClient
-from iaqualink.device import (
+from .client import AqualinkClient
+from .device import (
     AqualinkBinarySensor,
     AqualinkButton,
     AqualinkClimate,
@@ -13,7 +13,7 @@ from iaqualink.device import (
     AqualinkSensor,
     AqualinkSwitch,
 )
-from iaqualink.system import AqualinkSystem, SystemStatus
+from .system import AqualinkSystem, SystemStatus
 
 __all__ = [
     # Client

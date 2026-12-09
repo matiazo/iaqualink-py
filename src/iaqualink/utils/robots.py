@@ -29,8 +29,8 @@ __all__ = [
 from abc import abstractmethod
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.system import SystemStatus
-from iaqualink.utils.websockets import (
+from ..system import SystemStatus
+from .websockets import (
     ACTION_SUBSCRIBE,
     NAMESPACE_AUTHORIZATION,
     SERVICE_AUTHORIZATION,
@@ -43,7 +43,7 @@ from iaqualink.utils.websockets import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.client import AqualinkClient
+    from ..client import AqualinkClient
 
 SERVICE_STATE_STREAMER = "StateStreamer"
 EVENT_STATE_REPORTED = "StateReported"

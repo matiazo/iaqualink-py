@@ -29,13 +29,13 @@ import uuid
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any
 
-from iaqualink.const import AQUALINK_WS_URL
-from iaqualink.system import SystemStatus
-from iaqualink.utils.redact import redact_value
+from ..const import AQUALINK_WS_URL
+from ..system import SystemStatus
+from .redact import redact_value
 
 if TYPE_CHECKING:
-    from iaqualink.client import AqualinkClient
-    from iaqualink.device import AqualinkDevice
+    from ..client import AqualinkClient
+    from ..device import AqualinkDevice
 
 LOGGER = logging.getLogger("iaqualink.utils.websockets")
 

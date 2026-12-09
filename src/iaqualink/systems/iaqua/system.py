@@ -3,13 +3,14 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING, ClassVar, cast
 
-from iaqualink.const import AQUALINK_API_KEY
-from iaqualink.exception import (
+from ...const import AQUALINK_API_KEY
+from ...exception import (
     AqualinkInvalidParameterException,
     AqualinkServiceException,
 )
-from iaqualink.system import AqualinkSystem, SystemStatus
-from iaqualink.systems.iaqua.device import (
+from ...system import AqualinkSystem, SystemStatus
+from ...utils.redact import mask_serial, redact_value
+from .device import (
     _HOME_DEVICE_MAP,
     _SWC_BOOST_BUTTON_MAP,
     _SWC_CONFIG_DEVICE_MAP,
@@ -33,7 +34,7 @@ from iaqualink.systems.iaqua.device import (
     IaquaZoneStatus,
     light_subtype_to_class,
 )
-from iaqualink.systems.iaqua.enums import (
+from .enums import (
     IaquaBoostControl,
     IaquaBoostMode,
     IaquaBoostStatus,
@@ -41,13 +42,12 @@ from iaqualink.systems.iaqua.enums import (
     IaquaSystemType,
     IaquaTemperatureUnit,
 )
-from iaqualink.utils.redact import mask_serial, redact_value
 
 if TYPE_CHECKING:
     import httpx
 
-    from iaqualink.client import AqualinkClient
-    from iaqualink.typing import Payload
+    from ...client import AqualinkClient
+    from ...typing import Payload
 
 # v2 session endpoint (p-api); used for all get_*/set_* commands.
 # r-api hosts v1 / swc endpoints — kept here for future reference.

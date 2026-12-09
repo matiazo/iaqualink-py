@@ -4,7 +4,7 @@ import logging
 from enum import Enum, StrEnum, unique
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
-from iaqualink.device import (
+from ...device import (
     AqualinkBinarySensor,
     AqualinkButton,
     AqualinkClimate,
@@ -16,12 +16,12 @@ from iaqualink.device import (
     AqualinkSensor,
     AqualinkSwitch,
 )
-from iaqualink.exception import (
+from ...exception import (
     AqualinkInvalidParameterException,
     AqualinkOperationNotSupportedException,
     AqualinkStateUnavailableException,
 )
-from iaqualink.systems.iaqua.enums import (
+from .enums import (
     IaquaBoostControl,
     IaquaBoostMode,
     IaquaHpmErrorCode,
@@ -31,8 +31,8 @@ from iaqualink.systems.iaqua.enums import (
 )
 
 if TYPE_CHECKING:
-    from iaqualink.systems.iaqua.system import IaquaSystem
-    from iaqualink.typing import DeviceData
+    from ...typing import DeviceData
+    from .system import IaquaSystem
 
 IAQUA_TEMP_CELSIUS_LOW = 1
 IAQUA_TEMP_CELSIUS_HIGH = 40

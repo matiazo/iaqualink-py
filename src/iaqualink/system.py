@@ -8,20 +8,20 @@ from abc import ABC, abstractmethod
 from collections.abc import Awaitable, Callable
 from typing import TYPE_CHECKING, ClassVar
 
-from iaqualink.exception import (
+from .exception import (
     AqualinkServiceException,
     AqualinkServiceThrottledException,
     _AqualinkOfflineSignal,
 )
-from iaqualink.utils.reauth import send_with_reauth_retry
-from iaqualink.utils.redact import mask_serial
+from .utils.reauth import send_with_reauth_retry
+from .utils.redact import mask_serial
 
 if TYPE_CHECKING:
     import httpx
 
-    from iaqualink.client import AqualinkClient
-    from iaqualink.device import AqualinkDevice
-    from iaqualink.typing import Payload
+    from .client import AqualinkClient
+    from .device import AqualinkDevice
+    from .typing import Payload
 
 
 LOGGER = logging.getLogger("iaqualink.system")
